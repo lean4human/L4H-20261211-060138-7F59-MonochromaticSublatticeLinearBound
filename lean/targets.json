@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-060138-7F59-MonochromaticSublatticeLinearBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $f(n)=O(n)$ as $n\\to\\infty$?\n\nEquivalently, do there exist positive integers $C$ and $n_0$ such that for every integer $n\\ge n_0$ there is a two-colouring $\\chi:2^{[n]}\\to\\{0,1\\}$ under which every monochromatic sublattice $\\mathcal L$ satisfies $|\\mathcal L|\\le Cn$?",
+          "title": "Is the extremal size of monochromatic sublattices linear?",
+          "value": "The paper gives a linear lower bound using a maximal chain and an upper bound of order the dimension times the square of its logarithm. Resolving this question would decide whether the linear lower bound describes the growth order up to constant factors."
+        },
+        "zh": {
+          "statement": "当 $n\\to\\infty$ 时，是否有 $f(n)=O(n)$？\n\n等价地，是否存在正整数 $C$ 和 $n_0$，使得对任意整数 $n\\ge n_0$，均存在一种二染色 $\\chi:2^{[n]}\\to\\{0,1\\}$，在该染色下每个单色子格 $\\mathcal L$ 均满足 $|\\mathcal L|\\le Cn$？",
+          "title": "单色子格的极值大小是否为线性量级？",
+          "value": "该论文通过极大链给出线性下界，并给出维数乘以其对数平方量级的上界。解决本题将确定该线性下界是否已在常数因子意义下刻画极值函数的增长量级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Deep Bhattacharjee",
+          "Priyabrata Mandal",
+          "Ushashi Bhattacharya"
+        ],
+        "locator": "Question Nine dot Three, first question, page twenty-five. Definition in Section One on page one. Bounds in Theorem One dot Four on page three.",
+        "path": "README.md",
+        "prior_credit": "The explicit question about linear growth is posed by Deep Bhattacharjee, Priyabrata Mandal and Ushashi Bhattacharya in the cited paper. The underlying extremal problem is attributed there to Erdős and Ulam.",
+        "revision": "74652291d00fc8b61df51cdda003af7590252fcc",
+        "sha256": "54f45d36fa948955d2cbb68f26d26793c64b3414589efc7d178fb57b384e5cee"
+      },
+      "state": "preparing",
+      "target_digest": "b465766b549dc0fda4b43726e63082e7f96b88c1b1bea76a8d01ee3d473518d8"
+    }
+  }
 }
