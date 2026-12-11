@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A positive threshold excludes dimension zero and may be increased to omit any finite initial segment without changing the asymptotic problem.",
+      "clause": "eventual-linear-bound",
+      "conclusion": "The proposition asserts the affirmative eventual linear upper bound. Its negation answers the first question negatively.",
+      "definitions": "Big O for this nonnegative function means eventual upper boundedness by a uniform constant multiple of the dimension.",
+      "dependencies": "Ordinary natural-number arithmetic and order in Mathlib express the bound. No solution theorem is assumed.",
+      "hypotheses": "A positive real bound constant and an eventual threshold can be increased to positive integers without changing the property.",
+      "nonvacuity": "There are arbitrarily large natural dimensions above every natural threshold, so the outer universal quantifier cannot be vacuous.",
+      "quantifiers": "The two positive constants are chosen uniformly before all eligible natural dimensions. A colouring may depend on its dimension.",
+      "scope_and_credit": "The first sentence of Question Nine dot Three on page twenty-five explicitly poses this problem in the three authors’ 2026 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The colouring includes both the empty subset and the full ground set. It may be a constant function, as arbitrary maps are allowed.",
+      "clause": "colouring-witness-and-universal-bound",
+      "conclusion": "The universal non-strict upper bound for one colouring bounds its largest monochromatic sublattice and therefore the minimum over colourings.",
+      "definitions": "Each colouring is a total function on all ground-set subsets to Bool. The cardinality counts distinct members of the family.",
+      "dependencies": "Mathlib supplies the finite-set types, Boolean functions, membership and cardinality used in this witness formulation.",
+      "hypotheses": "The nonempty, union-closed, intersection-closed and monochromatic premises restrict precisely the families covered by the bound.",
+      "nonvacuity": "For every colouring at least one singleton family meets all three premises, so the bound applies to actual families.",
+      "quantifiers": "For every eligible dimension there exists a colouring, after which all families are universally quantified under that same colouring.",
+      "scope_and_credit": "The witness formulation preserves the minimax definition on page one and the asymptotic question on page twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the empty subset and full ground set are present in the domain. There is no requirement that both colours appear.",
+      "clause": "ground-set-and-two-colouring",
+      "conclusion": "The chosen function assigns one of two colour labels to every subset. Relabelling the domain or the two colours preserves the extremal cardinality.",
+      "definitions": "Fin has exactly the prescribed number of elements and is in bijection with the paper’s initial segment. Its finite sets constitute the power set.",
+      "dependencies": "Fin and Finset provide the ground set and all its subsets. The ordinary Boolean type has two elements.",
+      "hypotheses": "A positive dimension and an arbitrary map to two colours are exactly the original domain conditions. The positive threshold ensures the dimension condition.",
+      "nonvacuity": "Each constant colouring inhabits the finite function type for every dimension. Every subset is represented by a finite set.",
+      "quantifiers": "The dimension determines the domain of the existential colouring. Colour choices across its subsets are unrestricted.",
+      "scope_and_credit": "Section One on page one defines a colouring as a map. The paper attributes the underlying extremal problem to Erdős and Ulam.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton families satisfy both closure conditions. Excluding the empty family leaves the maximum unchanged because its cardinality would be zero.",
+      "clause": "nonempty-sublattice",
+      "conclusion": "The cardinality to be bounded is the number of members of the family, provided its closure, nonemptiness and monochromaticity hold.",
+      "definitions": "A sublattice is a nonempty family of subsets closed under binary union and intersection, expressed by Finset Nonempty and the two membership conditions.",
+      "dependencies": "Mathlib finite-set union, intersection and membership are the ordinary operations on finite subsets of the ground type.",
+      "hypotheses": "The three sublattice premises impose exactly nonemptiness and the two closure conditions, without demanding the family contain the entire ground set.",
+      "nonvacuity": "For every colouring the singleton family consisting of the empty subset is nonempty, closed under both operations and monochromatic.",
+      "quantifiers": "All finite families are considered. The closure premise quantifies every pair of members and requires both resulting sets to be members.",
+      "scope_and_credit": "Page one defines a sublattice by both closure conditions. Section Seven, starting on page twenty-one, explicitly treats nonempty sublattices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton family its member’s colour witnesses monochromaticity. Empty families are excluded before this premise is used.",
+      "clause": "monochromatic-family",
+      "conclusion": "Monochromaticity, together with nonemptiness and closure, qualifies the family for the same uniform cardinality bound.",
+      "definitions": "The equality of each member’s colour to a common colour expresses precisely the constancy required by the source definition.",
+      "dependencies": "The target uses Boolean equality and universal membership in a finite family, with no dependence on an external proof declaration.",
+      "hypotheses": "The common colour may depend on the family. Neither a globally fixed colour nor a globally constant colouring is required.",
+      "nonvacuity": "Every colouring assigns a colour to every subset, and hence has a monochromatic singleton family satisfying both closure conditions.",
+      "quantifiers": "For each family the monochromatic premise provides one Boolean colour that agrees with the colouring on every member of that family.",
+      "scope_and_credit": "The common-colour definition comes from page one and is used in the extremal function in Question Nine dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum remains positive even in dimension zero because of singletons, and including an empty family would not increase the maximum. The asymptotic threshold may be positive.",
+      "clause": "finite-minimax-equivalence",
+      "conclusion": "A minimizing colouring witnesses the universal family bound whenever the source minimum obeys it. Conversely any witness colouring bounds its own maximum and thus the minimum. Uniform eventual constants give the Big O equivalence.",
+      "definitions": "Both collections are finite and nonempty, so the minimum of the maximal monochromatic sublattice cardinalities is attained at a colouring.",
+      "dependencies": "The correspondence follows from elementary properties of nonempty finite extrema, and the target directly states the equivalent bound using Mathlib.",
+      "hypotheses": "There are finitely many colourings and families, and each colouring has a singleton monochromatic sublattice. Nested finite sets encode every family faithfully.",
+      "nonvacuity": "The extrema are attained finite extrema, so the witness formulation does not depend on an unattained infimum or on a colour lacking any qualifying family.",
+      "quantifiers": "At fixed dimension the source minimizes over all colourings and maximizes over all eligible families under each colouring. The target chooses a colouring and bounds all those families.",
+      "scope_and_credit": "The minimax definition is on page one. The first question on page twenty-five asks about its linear upper bound. The separate exact equality question has its own refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fda93102889e15f38708c38624dd2fa26615478e191876fc38d14b9921103353",
+  "repository": "lean4human/L4H-20261211-060138-7F59-MonochromaticSublatticeLinearBound",
+  "reviewer_operation": "site-review-m4DX2-tsuzVICyq3BonSbTaREeuwCUpjxH7m1aAIxyU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the fixed original preprint dated 2 October 2026, specifically Question Nine dot Three on page twenty-five, the definition and chain bound on page one, the bounds of Theorem One dot Four on page three, and the nonempty sublattice treatment in Section Seven. The complete first question is represented in both languages. Its six clauses cover the eventual uniform constants, the dimension-dependent colouring witness, the power-set domain, both closure conditions and nonemptiness, the common colour and the cardinality minimax equivalence. Each clause is anchored in the exact frozen manuscript and Lean bytes. The second question is independently registered and its existing refutation does not resolve the asymptotic question. The fixed evidence leaves the first question open.",
+  "source_digest": "54f45d36fa948955d2cbb68f26d26793c64b3414589efc7d178fb57b384e5cee",
+  "target_id": "proposition"
+}
